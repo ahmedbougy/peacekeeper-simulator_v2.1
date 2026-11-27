@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peacekeeper · Host</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='live.css') }}">
+</head>
+<body class="host" data-lan="{{ lan_ip }}">
+  <main id="app"></main>
+
+  <button type="button" id="adminBtn" class="admin-btn" aria-expanded="false"
+          aria-controls="admin" title="Room admin (press P)">⚙ Admin</button>
+  <aside id="admin" class="admin" aria-label="Room admin">
+    <div class="admin-head">
+      <h3>Room admin</h3>
+      <button type="button" id="adminClose" class="admin-x" aria-label="Close admin panel">✕</button>
+    </div>
+    <p class="muted" id="rosterCount">0 players</p>
+    <button type="button" id="resetBtn" class="btn danger">Reset Room</button>
+    <ul id="roster" class="roster"></ul>
+    <p class="hint">Press P to show or hide this panel.</p>
+  </aside>
+  <script src="{{ url_for('static', filename='live_common.js') }}"></script>
+  <script src="{{ url_for('static', filename='host.js') }}"></script>
+</body>
+</html>
